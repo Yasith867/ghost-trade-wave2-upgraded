@@ -263,3 +263,52 @@ pnpm --filter @workspace/api-spec run codegen
 └── packages/
     └── api-spec/                    # OpenAPI spec + generated client
 ```
+## Midnight Integration
+
+GhostTrade Private uses the Midnight Network as its privacy layer for sensitive
+trading and portfolio information.
+
+### Why Midnight
+
+Market data is intentionally public, but a user's portfolio composition,
+trading strategy, risk configuration, and private signals can be sensitive.
+
+GhostTrade separates these two types of information:
+
+- Public data
+  - Market prices
+  - ETF flows
+  - Sector intelligence
+  - Public crypto metrics
+  - Binance and SoSoValue data
+
+- Private data
+  - User portfolio information
+  - Private trading strategies
+  - Risk preferences
+  - Private strategy signals
+  - User-specific configuration
+
+### Compact Contract
+
+The project includes a Compact smart contract responsible for managing the
+private strategy state used by GhostTrade.
+
+The contract demonstrates Midnight private-state management and controlled
+disclosure of information required by the application.
+
+### TypeScript Integration
+
+The frontend/backend integrates with Midnight through the Midnight
+TypeScript SDK.
+
+The application uses the SDK to interact with the Compact contract and
+manage the private application state.
+
+### Privacy Model
+
+GhostTrade does not attempt to make public market data private.
+
+Instead, Midnight is used where privacy provides actual user value:
+protecting sensitive user-specific trading and portfolio information while
+allowing the application to continue using public market intelligence.
